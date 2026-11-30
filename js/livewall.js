@@ -74,7 +74,13 @@ function fakeCamera() {
 /* the camera's own 4:3 picture (what its camera app shows), not a 16:9 crop */
 function cameraStream(width, height) {
   if (devTest()) return fakeCamera();
-  return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: width || 1920 }, height: { ideal: height || 1440 } } });
+  var md = navigator.mediaDevices;
+  var ask = function (v) { return md.getUserMedia({ audio: false, video: v }); };
+  // if the phone turns the first request down for any reason but a "no", ask again more simply
+  var again = function (next) { return function (e) { if (e && e.name === 'NotAllowedError') throw e; return next(); }; };
+  return ask({ facingMode: { ideal: 'environment' }, width: { ideal: width || 1920 }, height: { ideal: height || 1440 } })
+    .catch(again(function () { return ask({ facingMode: 'environment' }); }))
+    .catch(again(function () { return ask(true); }));
 }
 function startLive() {
   if (devTest()) return { stream: fakeCamera(), motion: Promise.resolve(false) };
@@ -255,7 +261,9 @@ function open(start, works, index, onClose) {
   var fail = function (e) {
     Q('data-errmsg').textContent = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')
       ? 'Camera access is turned off for this site. Allow the camera for this site in your browser settings, then try again.'
+      : e && e.name === 'NotReadableError' ? 'Another app or browser tab is using the camera. Close it, then try again.'
       : 'We couldn’t start your camera on this device.';
+    Q('data-errmsg').textContent += ' (' + ((e && (e.name || e.message)) || 'unknown') + ')';
     show('data-err', true); show('data-slow', false);
   };
   var attach = function (p) {
