@@ -1,10 +1,12 @@
 // Market QR page (/live): saves the visitor's email and sends them the 10% code.
 // - Google Sheet (tools/market-signup-sheet.gs) keeps the list. SHEET_WEBHOOK_URL in Vercel overrides the address below.
 // - Resend, when RESEND_API_KEY is set in Vercel, sends the code from studio@nitagallery.com.au and adds the
-//   person to the Resend audience RESEND_AUDIENCE_ID (optional). Without it, the Sheet's script emails the code.
+//   person to the "NITA Gallery" segment of the Resend contacts (RESEND_SEGMENT_ID overrides).
+//   Without it, the Sheet's script emails the code.
 const SHEET = process.env.SHEET_WEBHOOK_URL || 'PASTE_APPS_SCRIPT_URL_HERE';
 const FROM = process.env.MARKET_FROM || process.env.CONTACT_FROM || 'NITA Gallery <studio@nitagallery.com.au>';
 const REPLY_TO = 'studio@nitagallery.com.au';
+const SEGMENT = process.env.RESEND_SEGMENT_ID || '5d12ad4b-1a95-477c-ae00-74743f4d13e8';   // Resend > Audience > Segments > NITA Gallery
 const CODE = 'MARKET10', VALID_UNTIL = '31 January 2027';
 
 const TEXT = 'Thanks for stopping by to watch Ritushka paint.\n\n' +
@@ -52,10 +54,8 @@ module.exports = async (req, res) => {
       await resend('/emails', { from: FROM, to: [email], reply_to: REPLY_TO, subject: 'Your 10% off code for NITA Gallery', text: TEXT, html: HTML }, key);
       mailed = true;
     } catch (e) { console.error('Resend send failed:', e.message); }
-    if (process.env.RESEND_AUDIENCE_ID) {
-      try { await resend(`/audiences/${process.env.RESEND_AUDIENCE_ID}/contacts`, { email, unsubscribed: false }, key); saved = true; }
-      catch (e) { console.error('Resend contact failed:', e.message); }
-    }
+    try { await resend('/contacts', { email, unsubscribed: false, segments: [{ id: SEGMENT }] }, key); saved = true; }
+    catch (e) { console.error('Resend contact failed:', e.message); }       // fails harmlessly if they're already a contact
   }
   if (sheetOn) {
     try {
