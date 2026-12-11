@@ -5,7 +5,7 @@
 //   Without it, the Sheet's script emails the code.
 const SHEET = process.env.SHEET_WEBHOOK_URL || 'PASTE_APPS_SCRIPT_URL_HERE';
 const FROM = process.env.MARKET_FROM || process.env.CONTACT_FROM || 'NITA Gallery <studio@nitagallery.com.au>';
-const REPLY_TO = 'studio@nitagallery.com.au';
+const REPLY_TO = 'studio@nitagallery.com.au';   // also BCC'd on every code email, so the inbox keeps a copy of each signup
 const SEGMENT = process.env.RESEND_SEGMENT_ID || '5d12ad4b-1a95-477c-ae00-74743f4d13e8';   // Resend > Audience > Segments > NITA Gallery
 const CODE = 'MARKET10', VALID_UNTIL = '31 January 2027';
 
@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
   let mailed = false, saved = false;
   if (key) {
     try {
-      await resend('/emails', { from: FROM, to: [email], reply_to: REPLY_TO, subject: 'Your 10% off code for NITA Gallery', text: TEXT, html: HTML }, key);
+      await resend('/emails', { from: FROM, to: [email], bcc: [REPLY_TO], reply_to: REPLY_TO, subject: 'Your 10% off code for NITA Gallery', text: TEXT, html: HTML }, key);
       mailed = true;
     } catch (e) { console.error('Resend send failed:', e.message); }
     try { await resend('/contacts', { email, unsubscribed: false, segments: [{ id: SEGMENT }] }, key); saved = true; }
