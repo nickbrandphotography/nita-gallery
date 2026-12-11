@@ -49,7 +49,7 @@ def story_of(name, desc):
     before = desc.split(f' {name} is an original')[0].strip()
     if before and not desc.startswith(f'{name} is an original'):
         return before
-    return re.split(r'(?<=[.!?])\s', desc, 1)[0].strip()
+    return re.split(r'(?<=[.!?])\s', desc, maxsplit=1)[0].strip()
 log = []
 def note(msg):
     log.append(msg); print(msg)
@@ -122,6 +122,10 @@ for k in sorted(live):
         if swapped(w['size'], size):
             note(f"! {k} {r['title']}: ritushka.com gives {size}, NITA has {w['size']} (same numbers swapped); kept NITA's, check the register")
             size = w['size']
+        story = r['story'].rstrip('.')
+        if w.get('text', '').startswith(f"{w['title']} is an original") and not story.startswith(f"{r['title']} is an original"):
+            note(f"  {k} {r['title']}: story added from ritushka.com")
+            w['text'] = story          # placeholder replaced; stories written for NITA are never overwritten
         for field, new in (('title', r['title']), ('size', size), ('price', price), ('sold', r['sold'])) + \
                 ((('framed', r['framed']),) if r['framed'] is not None else ()):
             if w.get(field) != new:

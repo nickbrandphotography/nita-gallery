@@ -697,7 +697,7 @@ window.NITA_DATA={
    "price": "A$5,800",
    "sold": false,
    "framed": false,
-   "text": "Nikki B Landed is an original painting by Ritushka — an abstract study, worked in a layered palette of her own",
+   "text": "Riding the sea breeze, a paraglider descended gracefully, touching down with effortless precision onto weathered, wave-sculpted coastal rocks above the turquoise surf. Nikki B fashion label first piece by Nick Brand",
    "img": "img/rit/nikki-b-landed.jpg?v=2",
    "cols": [
     "other"
