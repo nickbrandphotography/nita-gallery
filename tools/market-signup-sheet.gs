@@ -2,6 +2,8 @@
 // Setup: in the Sheet, Extensions > Apps Script, paste this whole file, Save, then
 // Deploy > New deployment > Web app: Execute as "Me", Who has access "Anyone".
 // Copy the web app URL into api/market-signup.js (or SHEET_WEBHOOK_URL in Vercel).
+// Paper sign-up sheets: type those people straight into the Sheet (put "paper" in the Where column).
+// Once Resend is switched on, the site sends the code itself and tells this script to skip its email.
 // After editing this script, use Deploy > Manage deployments > Edit > New version (same URL).
 
 const CODE = 'MARKET10';
@@ -23,7 +25,8 @@ function doPost(e) {
     if (known.indexOf(email) > -1) return out({ ok: true, repeat: true });
 
     let sent = 'yes';
-    try { sendCode(email); } catch (err) { sent = 'failed: ' + err.message; }
+    if (d.skipEmail) sent = 'yes (Resend)';
+    else { try { sendCode(email); } catch (err) { sent = 'failed: ' + err.message; } }
     sh.appendRow([new Date(), email, String(d.source || '').slice(0, 40), CODE, sent]);
     return out({ ok: true });
   } finally {

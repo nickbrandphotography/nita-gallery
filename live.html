@@ -138,6 +138,8 @@ footer{padding:36px 0 50px;text-align:center;font-size:13px;color:var(--mute)}
     try{
       var r=await fetch('/api/market-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:f.website.value,source:'live'})});
       if(!r.ok) throw new Error(r.status);
+      var d=await r.json().catch(function(){return {};});
+      if(d.mailed===false) document.getElementById('sent').textContent='(Take a screenshot to keep it handy.)';
       localStorage.setItem('nita-market10','1');
       box.classList.add('done');
       if(window.va) window.va('event',{name:'market_signup'});
