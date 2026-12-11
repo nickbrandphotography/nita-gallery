@@ -20,7 +20,7 @@ window.NITA_DATA={
    "id": "RIT-0002",
    "title": "Aqua Frost — Thinking of You",
    "size": "120 × 91 cm",
-   "price": "A$1,950",
+   "price": "A$1,750",
    "sold": false,
    "framed": true,
    "text": "The lily pads, crisp with morning's freshness, sway and bend ever so softly beneath the quiet influence of your breath—as if the very dawn were sighing through you",
@@ -52,7 +52,7 @@ window.NITA_DATA={
    "id": "RIT-0004",
    "title": "Bush",
    "size": "91 × 122 cm",
-   "price": "A$2,250",
+   "price": "A$1,950",
    "sold": false,
    "framed": true,
    "text": "The quiet elegance of nature reveals itself in every uneven line, unexpected detail, and gentle flaw—where imperfection becomes the very essence of perfection",
@@ -117,7 +117,7 @@ window.NITA_DATA={
    "id": "RIT-0008",
    "title": "Eruption",
    "size": "122 × 91 cm",
-   "price": "A$3,850",
+   "price": "A$2,250",
    "sold": true,
    "framed": false,
    "text": "A breathtakingly beautiful reality, filled with wonder beyond anything words can truly describe",
@@ -133,7 +133,7 @@ window.NITA_DATA={
    "id": "RIT-0009",
    "title": "Go With the Flow",
    "size": "122 × 152 cm",
-   "price": "A$6,250",
+   "price": "A$4,850",
    "sold": true,
    "framed": false,
    "text": "Effortlessly merging with the rhythm of those around me, I am carried by a shared energy of movement, connection, and quiet exhilaration",
@@ -166,7 +166,7 @@ window.NITA_DATA={
    "id": "RIT-0011",
    "title": "Into the Ever Blue",
    "size": "60 × 60 cm",
-   "price": "A$2,450",
+   "price": "A$1,450",
    "sold": true,
    "framed": false,
    "text": "As we descended beneath the surface, the realms of sky, earth, and the enigmatic underwater world dissolved into one another—converging into a sublime, otherworldly tableau, as if we had slipped into the pages of a forgotten fairy tale, where the very laws of nature had been rewritten by wonder",
@@ -244,8 +244,8 @@ window.NITA_DATA={
    "id": "RIT-0016",
    "title": "One of a Kind",
    "size": "150 × 100 cm",
-   "price": "A$3,550",
-   "sold": true,
+   "price": "A$2,100",
+   "sold": false,
    "framed": true,
    "text": "A quiet yet powerful pursuit to emerge from the vastness of existence, leaving behind a unique imprint that speaks of individuality, courage, and purpose",
    "img": "img/rit/one-of-a-kind.jpg?v=2",
@@ -274,7 +274,7 @@ window.NITA_DATA={
    "id": "RIT-0018",
    "title": "Peony — Thinking of Me",
    "size": "120 × 91 cm",
-   "price": "A$1,950",
+   "price": "A$1,750",
    "sold": false,
    "framed": true,
    "text": "The morning sun, with an inexplicable magnetism, drew my very soul into its luminous embrace",
@@ -340,7 +340,7 @@ window.NITA_DATA={
    "id": "RIT-0022",
    "title": "River of My Thoughts",
    "size": "91 × 122 cm",
-   "price": "A$1,500",
+   "price": "A$1,450",
    "sold": false,
    "framed": false,
    "text": "Amid the chaos of voices and symbols, a hidden harmony begins to appear—as though the fragments were always searching for one another to create a story only the soul could understand",
@@ -485,7 +485,7 @@ window.NITA_DATA={
    "id": "RIT-0031",
    "title": "The Apostles",
    "size": "91 × 122 cm",
-   "price": "A$2,500",
+   "price": "A$2,250",
    "sold": false,
    "framed": true,
    "text": "A moment of discovery where reality expands beyond our understanding, revealing a beauty and magnificence that leaves the soul humbled and in awe",
@@ -582,7 +582,7 @@ window.NITA_DATA={
    "id": "RIT-0037",
    "title": "Urban Jungle",
    "size": "110 × 76 cm",
-   "price": "A$1,450",
+   "price": "A$1,250",
    "sold": false,
    "framed": false,
    "text": "Even amidst the stark monoliths of concrete, nature's raw power erupts forth, demanding a quiet, reverent humility",
@@ -641,6 +641,118 @@ window.NITA_DATA={
    "w": 900,
    "h": 376,
    "hi": "img/rit/hi/behind-the-scenes.jpg?v=2"
+  },
+  {
+   "id": "RIT-0041",
+   "title": "Lost in Paradise",
+   "size": "122 × 91 cm",
+   "price": "A$2,250",
+   "sold": false,
+   "framed": true,
+   "text": "An emerald sanctuary of perpetual twilight, pierced by a cascading waterfall and vivid blooms of birds of paradise",
+   "img": "img/rit/lost-in-paradise.jpg?v=2",
+   "cols": [
+    "landscape"
+   ],
+   "w": 671,
+   "h": 900,
+   "hi": "img/rit/hi/lost-in-paradise.jpg?v=2"
+  },
+  {
+   "id": "RIT-0042",
+   "title": "Another Stunner",
+   "size": "122 × 91 cm",
+   "price": "A$1,950",
+   "sold": false,
+   "framed": false,
+   "text": "Vivid orange sunbeams cascade through the misty treetops, lighting up turquoise canopy and sparkling dewdrops",
+   "img": "img/rit/another-stunner.jpg?v=2",
+   "cols": [
+    "other"
+   ],
+   "w": 692,
+   "h": 900,
+   "hi": "img/rit/hi/another-stunner.jpg?v=2"
+  },
+  {
+   "id": "RIT-0043",
+   "title": "Sandy Toes and Salty Kisses",
+   "size": "120 × 180 cm",
+   "price": "A$3,500",
+   "sold": false,
+   "framed": false,
+   "text": "Sparkling turquoise lagoons and lush green islands scatter across the deep blue ocean like emeralds. White sandy beaches curve around crystal-clear coral reefs, while gentle waves trace foamy lines along the coast",
+   "img": "img/rit/sandy-toes-and-salty-kisses.jpg?v=2",
+   "cols": [
+    "other"
+   ],
+   "w": 900,
+   "h": 616,
+   "hi": "img/rit/hi/sandy-toes-and-salty-kisses.jpg?v=2"
+  },
+  {
+   "id": "RIT-0044",
+   "title": "Nikki B Landed",
+   "size": "180 × 120 cm",
+   "price": "A$5,800",
+   "sold": false,
+   "framed": false,
+   "text": "Nikki B Landed is an original painting by Ritushka — an abstract study, worked in a layered palette of her own",
+   "img": "img/rit/nikki-b-landed.jpg?v=2",
+   "cols": [
+    "other"
+   ],
+   "w": 618,
+   "h": 900,
+   "hi": "img/rit/hi/nikki-b-landed.jpg?v=2"
+  },
+  {
+   "id": "RIT-0045",
+   "title": "Girls Night Out",
+   "size": "70 × 55 cm",
+   "price": "A$990",
+   "sold": false,
+   "framed": false,
+   "text": "Girls Night Out is an original painting by Ritushka — an abstract study, worked in a layered palette of her own",
+   "img": "img/rit/girls-night-out.jpg?v=2",
+   "cols": [
+    "other"
+   ],
+   "w": 742,
+   "h": 900,
+   "hi": "img/rit/hi/girls-night-out.jpg?v=2"
+  },
+  {
+   "id": "RIT-0047",
+   "title": "Pink Horizon",
+   "size": "120 × 120 cm",
+   "price": "A$1,500",
+   "sold": false,
+   "framed": false,
+   "text": "A vibrant magenta and rose sunset melts into the horizon, casting glowing pink mirror and a dazzling trail of golden sunlight across the still water",
+   "img": "img/rit/pink-horizon.jpg?v=2",
+   "cols": [
+    "other"
+   ],
+   "w": 900,
+   "h": 900,
+   "hi": "img/rit/hi/pink-horizon.jpg?v=2"
+  },
+  {
+   "id": "RIT-0048",
+   "title": "The Arctic",
+   "size": "122 × 91 cm",
+   "price": "A$1,950",
+   "sold": false,
+   "framed": true,
+   "text": "The Northern Lights ignite the silent Polar Night, rippling across the obsidian sky in luminous curtains of emerald and violet that bridge Earth's frozen crown and the cosmos",
+   "img": "img/rit/the-arctic.jpg?v=2",
+   "cols": [
+    "other"
+   ],
+   "w": 670,
+   "h": 900,
+   "hi": "img/rit/hi/the-arctic.jpg?v=2"
   }
  ],
  "bod": [
