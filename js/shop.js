@@ -38,7 +38,7 @@ document.addEventListener('change', e => {
 let modalIdx = -1;
 
 const BRAND = { 'second-skin': 'Second Skin', 'nikki-b': 'Nikki B', 'ritushka': 'Ritushka', 'nick-brand': 'Fifty Pages of Shades' };
-const MAIL = { 'second-skin': 'gallery', 'nikki-b': 'nikki', 'ritushka': 'ritushka', 'nick-brand': 'nick' };
+const MAIL = { 'second-skin': 'secondskin', 'nikki-b': 'nikki', 'ritushka': 'ritushka', 'nick-brand': 'nick' };
 const LOGO = { 'second-skin': 'img/ss/logo-t-lift-s.png', 'nikki-b': 'img/brand/nikki-logo-t-white.png' };
 const ctx = i => ({ n: list.length, i, get() {
   const c = list[this.i], id = c.dataset.item, it = (window.BAG && window.BAG.item(id)) || null;

@@ -12,7 +12,8 @@ const EMAIL = {
   gallery: 'studio@nitagallery.com.au',
   ritushka: 'studio@ritushka.art',
   nick: 'studio@fiftypagesofshades.com',
-  nikki: 'live@nikkibfashion.com'
+  nikki: 'live@nikkibfashion.com',
+  secondskin: 'studio@secondskinjewellery.net'
 };
 const OPENING = new Date('2026-10-29T18:00:00+11:00');
 // [day, label, [open, close] in 24h or null when closed] — from the Hours sign
@@ -22,7 +23,7 @@ const WEEK = [
 ];
 const mail = (who, subj, body) => `mailto:${EMAIL[who]}?subject=${encodeURIComponent(subj)}${body ? '&body=' + body : ''}`;
 $$('[data-mail]').forEach(a => {
-  const subj = a.dataset.subject || ({ ritushka: 'Enquiry — Ritushka paintings at NITA Gallery', nick: 'Enquiry — Fifty Pages of Shades at NITA Gallery', nikki: 'Enquiry — Nikki B at NITA Gallery' }[a.dataset.mail] || 'NITA Gallery');
+  const subj = a.dataset.subject || ({ ritushka: 'Enquiry — Ritushka paintings at NITA Gallery', nick: 'Enquiry — Fifty Pages of Shades at NITA Gallery', nikki: 'Enquiry — Nikki B at NITA Gallery', secondskin: 'Enquiry — Second Skin jewellery' }[a.dataset.mail] || 'NITA Gallery');
   a.href = mail(a.dataset.mail, subj, a.dataset.body);
 });
 
