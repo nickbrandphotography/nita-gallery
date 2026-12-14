@@ -51,7 +51,7 @@ const BRANDS = { 'second-skin': 'Second Skin', 'nikki-b': 'Nikki B', 'ritushka':
 const brandName = it => BRANDS[it.brand] || 'NITA Gallery';
 const isArt = it => it.brand === 'ritushka' || it.brand === 'nick-brand';
 const artShip = it => it.ship === 'art';   // framed originals and photographs; prints, jewellery and scarves ship small
-const noPrice = it => it.brand === 'nick-brand' ? 'Inquire' : isArt(it) ? 'Price on enquiry' : 'Price to come';
+const noPrice = it => it.brand === 'nick-brand' ? 'Inquire' : isArt(it) ? 'Price on enquiry' : it.brand === 'second-skin' ? 'Price on request' : 'Price to come';
 
 function enquiryHref() {
   const rows = lines().map(i => { const p = byId[i.id]; return `- ${brandName(p)} ${p.name} x ${i.qty}${priced(p) ? ' (AUD $' + p.price * i.qty + ')' : ' (price to be confirmed)'}`; });
@@ -90,7 +90,10 @@ function hydrate() {
     el.classList.toggle('priced', ok); el.classList.toggle('unpriced', !ok);
     $$('.pr', el).forEach(x => { x.textContent = ok ? 'AUD ' + money(p.price) : (p.sold ? 'Sold' : noPrice(p)); });
   });
-  $$('[data-add]').forEach(b => { const p = byId[b.dataset.add]; if (p) b.setAttribute('aria-label', `Add ${p.name} to cart`); });
+  $$('[data-add]').forEach(b => { const p = byId[b.dataset.add]; if (!p) return;
+    // Second Skin jewellery is sold through its own shop (one checkout and one stock count).
+    if (p.url) { b.textContent = 'Buy online'; b.setAttribute('aria-label', `Buy ${p.name} on secondskinjewellery.net`); }
+    else b.setAttribute('aria-label', `Add ${p.name} to cart`); });
 }
 function syncBag() {
   const n = count();
@@ -155,7 +158,9 @@ async function checkout(b) {
 
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]');
-  if (a) { e.preventDefault(); e.stopPropagation(); if (CAT) add(a.dataset.add); else ready.then(() => add(a.dataset.add)); return; }
+  if (a) { e.preventDefault(); e.stopPropagation();
+    const go = () => { const p = byId[a.dataset.add]; if (p && p.url) location.href = p.url; else add(a.dataset.add); };
+    if (CAT) go(); else ready.then(go); return; }
   if (e.target.closest('.bag-btn') || e.target.closest('[data-open-bag]')) { open(); return; }
   if (e.target.closest('.dr-close') || e.target === scrim) { close(); return; }
   const q = e.target.closest('[data-q]'); if (q) { setQty(q.dataset.q, +q.dataset.d); return; }

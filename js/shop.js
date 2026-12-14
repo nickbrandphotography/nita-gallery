@@ -47,7 +47,7 @@ const ctx = i => ({ n: list.length, i, get() {
   const name = isPrint ? $('h3', c).textContent : it ? it.name : $('h3', c).textContent;
   const ok = it ? window.BAG.priced(it) : c.classList.contains('priced');
   const brand = c.dataset.brand, art = brand === 'ritushka' || brand === 'nick-brand';
-  const pr = ok ? 'AUD ' + window.BAG.money(it.price) : (brand === 'nick-brand' ? 'Inquire' : art ? 'Price on enquiry' : 'Price to come');
+  const pr = ok ? 'AUD ' + window.BAG.money(it.price) : (brand === 'nick-brand' ? 'Inquire' : art ? 'Price on enquiry' : brand === 'second-skin' ? 'Price on request' : 'Price to come');
   const type = it ? it.type : '';
   const n = brand === 'nikki-b' ? nik[name.toLowerCase()] : null;
   const imgs = n ? [n.model, n.scarf, n.place] : [it ? it.img : $('img', c).src];
@@ -63,9 +63,9 @@ const ctx = i => ({ n: list.length, i, get() {
       ${LOGO[brand] ? `<img class="m-logo" src="${LOGO[brand]}" alt="${BRAND[brand]}">` : ''}<p class="meta">${BRAND[brand]}${isPrint ? ' · Limited edition print' : type && type !== BRAND[brand] ? ' · ' + esc(type) : ''}</p><h3>${esc(name)}</h3>
       ${desc}${story}${frame}${sizes}
       <p class="pr">${pr}${ok && art && !isPrint ? ' <small class="small">framed</small>' : ''}</p>
-      <p><button class="add" type="button" data-add="${esc(id)}">Add to cart</button>
+      <p><button class="add" type="button" data-add="${esc(id)}">${it && it.url ? 'Buy online' : 'Add to cart'}</button>
       <a class="ask" href="mailto:${window.NITA.EMAIL[MAIL[brand]]}?subject=${subj}">Ask about this piece</a>${art ? `<a class="wall-link" href="/view-on-your-wall?item=${encodeURIComponent(id)}">See it on your wall</a>` : ''}</p>
-      <p class="small">Prices in Australian dollars. Delivery worldwide, priced by country in your cart.</p>
+      <p class="small">${brand === 'second-skin' ? 'Prices in Australian dollars. Sold online at <a href="https://www.secondskinjewellery.net">secondskinjewellery.net</a>: free tracked delivery in Australia over $150, or pick up free at the gallery.' : 'Prices in Australian dollars. Delivery worldwide, priced by country in your cart.'}</p>
     </div>` };
 } });
 grid.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openModal(ctx(list.indexOf(b.closest('.s-card')))); });
