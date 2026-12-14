@@ -113,6 +113,8 @@ function changed() {
 /* ---- bag actions ---- */
 function add(id) {
   const p = byId[id]; if (!p) return;
+  // Second Skin jewellery has its own shop and checkout; it never goes in the NITA cart.
+  if (p.url || p.brand === 'second-skin') { location.href = p.url || 'https://www.secondskinjewellery.net'; return; }
   if (!priced(p)) { toast(`${p.name} isn't available to buy online yet. Please ask us about it.`); return; }
   const it = bag.find(i => i.id === id);
   if (it) { if (it.qty >= maxOf(p)) { toast(`Up to ${maxOf(p)} of ${p.name} per order. For more, please write to us.`); return; } it.qty++; } else bag.push({ id, qty: 1 });
@@ -178,7 +180,7 @@ addEventListener('storage', e => { if (e.key === KEY) { try { bag = JSON.parse(e
 /* ---- load the price list and delivery zones ---- */
 const ready = fetch('catalog.json').then(r => r.json()).then(j => {
   CAT = j; byId = Object.fromEntries(j.items.map(i => [i.id, i]));
-  bag = bag.filter(i => byId[i.id]).map(i => ({ id: i.id, qty: Math.min(maxOf(byId[i.id]), i.qty) }));
+  bag = bag.filter(i => byId[i.id] && byId[i.id].brand !== 'second-skin').map(i => ({ id: i.id, qty: Math.min(maxOf(byId[i.id]), i.qty) }));
   save(); hydrate(); syncBag(); renderDrawer();
 }).catch(() => { renderDrawer('The shop could not load. Please refresh the page.', true); });
 fetch('shipping.json').then(r => r.json()).then(j => { SHIP = j; if (!SHIP.countries[shipTo]) shipTo = 'AU'; renderDrawer(); }).catch(() => {});

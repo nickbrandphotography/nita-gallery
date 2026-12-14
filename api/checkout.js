@@ -34,6 +34,7 @@ module.exports = async (req, res) => {
   for (const it of items) {
     const id = String(it && it.id), qty = Math.floor(Number(it && it.qty)), pc = byId[id];
     if (!pc || seen.has(id) || !(qty >= 1)) continue;
+    if (pc.brand === 'second-skin') continue;   // sold only at secondskinjewellery.net
     seen.add(id);
     if (pc.sold) { soldOut.push(pc.name); continue; }
     if (!priced(pc)) { unpriced.push(pc.name); continue; }
